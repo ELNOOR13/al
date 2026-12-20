@@ -9,7 +9,7 @@
 <script>
 history.replaceState(null, null, 'index.html');
 var histlength = history.length;
-history.go(-histlength);
+if (histlength > 0) { history.go(-histlength); }
 
 function setMsg(html) {
     var m = document.getElementById("msgs");
@@ -32,12 +32,12 @@ function DisplayCacheProgress() {
 
 if (window.applicationCache) {
     window.applicationCache.addEventListener("progress", DLProgress, false);
-    window.applicationCache.oncached = function(e) { DisplayCacheProgress(); };
-    window.applicationCache.onupdateready = function(e) {
+    window.applicationCache.oncached = function() { DisplayCacheProgress(); };
+    window.applicationCache.onupdateready = function() {
         try { window.applicationCache.swapCache(); } catch (err) {}
         DisplayCacheProgress();
     };
-    window.applicationCache.onerror = function(e) {
+    window.applicationCache.onerror = function() {
         setMsg("خطأ في تثبيت الكاش! - امسح البيانات وأعد فتح المتصفح ...");
     };
 }

@@ -8,10 +8,9 @@ html {
 body {
     position: relative;
     width: 100%;
-    height: 100vh;
-    min-height: 100%;
+    min-height: 100vh;
     margin: 0;
-    padding: 0;
+    padding: 0 0 42px 0;
     overflow: hidden;
     background-color: #060b13;
     background-image:
@@ -77,14 +76,14 @@ hr {
     position: absolute;
     top: 100%;
     left: 50%;
-    width: 380px;
-    height: 380px;
-    margin-top: 37px;
-    margin-left: -190px;
+    width: 340px;
+    height: 340px;
+    margin-top: 28px;
+    margin-left: -170px;
     z-index: -1;
     pointer-events: none;
     background:
-        url("ELNOOR.png") center / 240px no-repeat,
+        url("ELNOOR.png") center / 220px no-repeat,
         radial-gradient(circle closest-side,
             rgba(0, 155, 220, 0.55) 0%,
             rgba(0, 155, 220, 0.48) 10%,

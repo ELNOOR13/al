@@ -1,12 +1,11 @@
 CACHE MANIFEST
-# v4 - Al-Noor Host 9.00-14.02 (2026-12-20)
+# v5 - Al-Noor Host 9.00-14.02 (2026-12-20)
 
 CACHE:
 index.html
 cachewobkot.html
 style.css
 ELNOOR.png
-goldhen_2.4b19.bin
 wobkot/main.js
 
 NETWORK:

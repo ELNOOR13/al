@@ -1,11 +1,12 @@
-CACHE MANIFEST 
+CACHE MANIFEST
+# v3 - Al-Noor Host 5.05 (2026-12-20)
 
-CACHE: 
-GoldHEN.svg
-style.css
-goldhen_2.4b19.bin
+CACHE:
 index.html
-505\exploit.js
+cache505.html
+style.css
+ELNOOR.png
+505/exploit.js
 
-NETWORK: 
-* 
+NETWORK:
+*

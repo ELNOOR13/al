@@ -14,7 +14,16 @@ var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
 function onScriptError() {
-    document.getElementById("msgs").innerHTML = "لم يتم العثور على المحتوى! امسح بيانات المتصفح وأعد تثبيت الكاش ...";
+    var m = document.getElementById("msgs");
+    if (m) m.innerHTML = "لم يتم العثور على المحتوى! امسح بيانات المتصفح وأعد تثبيت الكاش ...";
+}
+
+function loadScript(src, isModule) {
+    var script = document.createElement('script');
+    if (isModule) script.type = 'module';
+    script.src = src;
+    script.onerror = onScriptError;
+    document.head.appendChild(script);
 }
 
 if (!isPS4) {
@@ -22,7 +31,9 @@ if (!isPS4) {
         document.getElementById("msgs").innerHTML = "مخصص فقط لأجهزة PS4 بإصدار 5.05 و 7.00 إلى 14.02";
     });
 } else {
-    if (window.applicationCache && window.applicationCache.status == 0) {
+    var cacheStatus = window.applicationCache ? window.applicationCache.status : -1;
+    // 0 = UNCACHED: redirect to cache page to install offline
+    if (cacheStatus === 0) {
         if (fwNum == 5.05 || fwNum == 5.07) {
             window.location.replace("cache505.html");
         } else if (fwNum >= 7.00 && fwNum <= 8.52) {
@@ -35,19 +46,18 @@ if (!isPS4) {
             });
         }
     } else {
-        var script = document.createElement('script');
-        script.onerror = onScriptError;
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            script.src = "505/exploit.js";
-            document.head.appendChild(script);
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            script.type = 'module';
-            script.src = "700/alert.js";
-            document.head.appendChild(script);
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            script.src = "wobkot/main.js";
-            document.head.appendChild(script);
-        }
+        // Wait for DOM to be ready before loading exploit/GoldHEN script
+        document.addEventListener("DOMContentLoaded", function() {
+            if (fwNum == 5.05 || fwNum == 5.07) {
+                loadScript("505/exploit.js", false);
+            } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+                loadScript("700/alert.js", true);
+            } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+                loadScript("wobkot/main.js", false);
+            } else {
+                document.getElementById("msgs").innerHTML = 'إصدار غير مدعوم: <span style="color: #ff4a4a;">' + fwVersion + '</span>';
+            }
+        });
     }
 }
 </script>
